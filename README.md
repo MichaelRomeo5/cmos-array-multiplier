@@ -12,7 +12,7 @@ I designed and laid out the full adder, multiply-and-add cell and register bit s
 
 [Explore the cell layouts](docs/layout.md) · [Read the waveforms](docs/verification.md) · [Check a result](verification/check.py)
 
-## From partial products to a serial result
+## Normal Mode Datapath (TEST = 0)
 
 ```mermaid
 flowchart TD
@@ -27,6 +27,14 @@ flowchart TD
 ```
 
 The two input registers use the same 8-bit cell layout and shift simultaneously on a shared clock. Once the operands are stable, the array combines partial products without waiting for a full carry propagation at every row. The final adder resolves the remaining sum and carry. A parallel load captures the product, then the output register shifts it out one bit at a time.
+
+## Test Mode (TEST = 1)
+
+In test mode, the 8-bit X register, 8-bit Y register,
+and 16-bit product register form a 32-bit serial scan
+chain. Data enters through SCAN_IN and exits through
+P_OUT, allowing register functionality to be verified
+independently of the multiplication circuitry.
 
 ## Results and trade-offs
 
