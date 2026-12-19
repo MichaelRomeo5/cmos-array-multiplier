@@ -18,7 +18,7 @@ I designed and laid out the full adder, multiply-and-add cell and register bit s
 flowchart TD
   X["X_IN"] --> XR["8-bit X register"]
   Y["Y_IN"] --> YR["8-bit Y register"]
-  XR --> A["64 partial products"]
+  XR --> A["64 partial-product bits"]
   YR --> A
   A --> C["Carry-save array"]
   C --> F["Final carry-propagate addition"]
@@ -26,7 +26,7 @@ flowchart TD
   P --> O["P_OUT • MSB first"]
 ```
 
-The two input registers use the same 8-bit cell layout and shift simultaneously on a shared clock. Once the operands are stable, the array combines partial products without waiting for a full carry propagation at every row. The final adder resolves the remaining sum and carry. A parallel load captures the product, then the output register shifts it out one bit at a time.
+The two 8-bit input registers use an identical register design and shift simultaneously on a shared clock. Once the operands are stable, the array combines partial products without waiting for a full carry propagation at every row. The final adder resolves the remaining sum and carry. A parallel load captures the product, then the output register shifts it out one bit at a time.
 
 ## Test Mode (TEST = 1)
 
